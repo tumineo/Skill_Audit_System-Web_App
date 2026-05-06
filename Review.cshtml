@@ -1,0 +1,40 @@
+﻿@model SkillsAuditSystem.Models.ProfileUpdate
+@using SkillsAuditSystem.Models
+
+@{
+    ViewData["Title"] = "Review Profile Update";
+}
+
+<h2>Profile Update Details</h2>
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Employee:</dt>
+            <dd class="col-sm-9">@Model.EmployeeName</dd>
+            <dt class="col-sm-3">Updated Field:</dt>
+            <dd class="col-sm-9">@Model.UpdatedField</dd>
+            <dt class="col-sm-3">Previous Value:</dt>
+            <dd class="col-sm-9">@Model.PreviousValue</dd>
+            <dt class="col-sm-3">New Value:</dt>
+            <dd class="col-sm-9">@Model.NewValue</dd>
+            <dt class="col-sm-3">Submitted:</dt>
+            <dd class="col-sm-9">@Model.SubmittedDate.ToString("MMM dd, yyyy, hh:mm tt")</dd>
+        </dl>
+
+        <!-- Comments Form (Optional - for admin notes) -->
+        <form asp-action="Approve" method="post" asp-route-id="@Model.Id">
+            <div class="form-group">
+                <label>Admin Comments (Optional):</label>
+                <textarea name="comments" class="form-control" rows="3" placeholder="Any notes..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Approve</button>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </form>
+
+        <!-- Reject Button (Separate Form) -->
+        <form asp-action="Reject" method="post" asp-route-id="@Model.Id" style="display:inline; margin-left:10px;">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Reject this update?')">Reject</button>
+        </form>
+    </div>
+</div>

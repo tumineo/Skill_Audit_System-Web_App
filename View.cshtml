@@ -1,0 +1,40 @@
+﻿@model SkillsAuditSystem.Models.ComplianceDocument
+@using SkillsAuditSystem.Models
+
+@{
+    ViewData["Title"] = "View Compliance Document";
+}
+
+<h2>Compliance Document Details</h2>
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Document:</dt>
+            <dd class="col-sm-9">@Model.DocumentName</dd>
+            <dt class="col-sm-3">Employee:</dt>
+            <dd class="col-sm-9">@Model.EmployeeName</dd>
+            <dt class="col-sm-3">Type:</dt>
+            <dd class="col-sm-9">@Model.Type</dd>
+            <dt class="col-sm-3">Uploaded:</dt>
+            <dd class="col-sm-9">@Model.UploadedDate.ToString("MMM dd, yyyy, hh:mm tt")</dd>
+            <dt class="col-sm-3">Status:</dt>
+            <dd class="col-sm-9"><span class="badge badge-@(Model.Status == "Verified" ? "success" : Model.Status == "Pending" ? "warning" : "danger")">@Model.Status</span></dd>
+        </dl>
+
+        <!-- If Pending: Show Verify/Reject Buttons -->
+        @if (Model.Status == "Pending")
+        {
+            <div class="mt-3">
+                <form asp-action="Verify" method="post" asp-route-id="@Model.Id" style="display:inline;">
+                    <button type="submit" class="btn btn-success">Verify</button>
+                </form>
+                <form asp-action="Reject" method="post" asp-route-id="@Model.Id" style="display:inline; margin-left:10px;">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Reject this document?')">Reject</button>
+                </form>
+            </div>
+        }
+
+        <a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>
+    </div>
+</div>
